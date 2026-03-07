@@ -1,0 +1,343 @@
+{
+    "realtime_database": {
+        "config": {
+            "location": {
+                "altitude": 179.10000610351562,
+                "lat": 11.2716396,
+                "lon": 77.6051008,
+                "updatedAt": 1772621512406
+            }
+        },
+        "control": {
+            "manualFlowLevel": "High",
+            "motorMode": "Manual"
+        },
+        "liveData": {
+            "zone1": {
+                "motor": {
+                    "dailyWaterUsed": 1000.0,
+                    "status": "OFF",
+                    "water_flow_status": "Low"
+                },
+                "power": {
+                    "consumed": 35.0
+                },
+                "sensors": {
+                    "airTemperature": 55.0,
+                    "humidity": 25,
+                    "lightIntensity": 10,
+                    "moisture": 30,
+                    "temperature": 50.0
+                },
+                "waterFlow": {
+                    "totalUsage": 50.0
+                },
+                "weather": {
+                    "description": "clear sky",
+                    "humidity": 57,
+                    "rainProb": 0,
+                    "temp": 24.49,
+                    "windSpeed": 3.23
+                }
+            }
+        }
+    },
+    "firestore": {
+        "analytics_daily": {
+            "2026-01-31": {
+                "timestamp": "2026-03-01 19:56:37.009000+00:00",
+                "date": "2026-01-31",
+                "powerConsumed": 13.39,
+                "waterUsed": 430
+            },
+            "2026-02-01": {
+                "timestamp": "2026-03-01 19:56:37.450000+00:00",
+                "date": "2026-02-01",
+                "powerConsumed": 14.48,
+                "waterUsed": 396
+            },
+            "2026-02-02": {
+                "timestamp": "2026-03-01 19:56:38.775000+00:00",
+                "date": "2026-02-02",
+                "powerConsumed": 14.54,
+                "waterUsed": 131
+            },
+            "2026-02-03": {
+                "timestamp": "2026-03-01 19:56:39.199000+00:00",
+                "date": "2026-02-03",
+                "powerConsumed": 5.86,
+                "waterUsed": 349
+            },
+            "2026-02-04": {
+                "timestamp": "2026-03-01 19:56:40.525000+00:00",
+                "date": "2026-02-04",
+                "powerConsumed": 8.95,
+                "waterUsed": 230
+            },
+            "2026-02-05": {
+                "timestamp": "2026-03-01 19:56:40.929000+00:00",
+                "date": "2026-02-05",
+                "powerConsumed": 8.64,
+                "waterUsed": 453
+            },
+            "2026-02-06": {
+                "timestamp": "2026-03-01 19:56:42.289000+00:00",
+                "date": "2026-02-06",
+                "powerConsumed": 9.43,
+                "waterUsed": 433
+            },
+            "2026-02-07": {
+                "timestamp": "2026-03-01 19:56:42.673000+00:00",
+                "date": "2026-02-07",
+                "powerConsumed": 12.53,
+                "waterUsed": 207
+            },
+            "2026-02-08": {
+                "timestamp": "2026-03-01 19:56:44.040000+00:00",
+                "date": "2026-02-08",
+                "powerConsumed": 5.73,
+                "waterUsed": 108
+            },
+            "2026-02-09": {
+                "timestamp": "2026-03-01 19:56:44.432000+00:00",
+                "date": "2026-02-09",
+                "powerConsumed": 9.43,
+                "waterUsed": 313
+            },
+            "2026-02-10": {
+                "timestamp": "2026-03-01 19:56:45.790000+00:00",
+                "date": "2026-02-10",
+                "powerConsumed": 7.1,
+                "waterUsed": 276
+            },
+            "2026-02-11": {
+                "timestamp": "2026-03-01 19:56:46.201000+00:00",
+                "date": "2026-02-11",
+                "powerConsumed": 7.28,
+                "waterUsed": 198
+            },
+            "2026-02-12": {
+                "timestamp": "2026-03-01 19:56:47.528000+00:00",
+                "date": "2026-02-12",
+                "powerConsumed": 14.12,
+                "waterUsed": 459
+            },
+            "2026-02-13": {
+                "timestamp": "2026-03-01 19:56:47.902000+00:00",
+                "date": "2026-02-13",
+                "powerConsumed": 13.59,
+                "waterUsed": 214
+            },
+            "2026-02-14": {
+                "timestamp": "2026-03-01 19:56:49.266000+00:00",
+                "date": "2026-02-14",
+                "powerConsumed": 6.64,
+                "waterUsed": 360
+            },
+            "2026-02-15": {
+                "timestamp": "2026-03-01 19:56:49.651000+00:00",
+                "date": "2026-02-15",
+                "powerConsumed": 7.22,
+                "waterUsed": 385
+            },
+            "2026-02-16": {
+                "timestamp": "2026-03-01 19:56:50.960000+00:00",
+                "date": "2026-02-16",
+                "powerConsumed": 8.1,
+                "waterUsed": 409
+            },
+            "2026-02-17": {
+                "timestamp": "2026-03-01 19:56:51.351000+00:00",
+                "date": "2026-02-17",
+                "powerConsumed": 9.51,
+                "waterUsed": 201
+            },
+            "2026-02-18": {
+                "timestamp": "2026-03-01 19:56:52.694000+00:00",
+                "date": "2026-02-18",
+                "powerConsumed": 9.15,
+                "waterUsed": 226
+            },
+            "2026-02-19": {
+                "timestamp": "2026-03-01 19:56:53.074000+00:00",
+                "date": "2026-02-19",
+                "powerConsumed": 9.43,
+                "waterUsed": 360
+            },
+            "2026-02-20": {
+                "timestamp": "2026-03-01 19:56:54.444000+00:00",
+                "date": "2026-02-20",
+                "powerConsumed": 13.25,
+                "waterUsed": 359
+            },
+            "2026-02-21": {
+                "timestamp": "2026-03-01 19:56:54.846000+00:00",
+                "date": "2026-02-21",
+                "powerConsumed": 9.79,
+                "waterUsed": 280
+            },
+            "2026-02-22": {
+                "timestamp": "2026-03-01 19:56:56.161000+00:00",
+                "date": "2026-02-22",
+                "powerConsumed": 14.68,
+                "waterUsed": 180
+            },
+            "2026-02-23": {
+                "timestamp": "2026-03-01 19:56:56.561000+00:00",
+                "date": "2026-02-23",
+                "powerConsumed": 7.23,
+                "waterUsed": 182
+            },
+            "2026-02-24": {
+                "timestamp": "2026-03-01 19:56:57.922000+00:00",
+                "date": "2026-02-24",
+                "powerConsumed": 5.75,
+                "waterUsed": 131
+            },
+            "2026-02-25": {
+                "timestamp": "2026-03-01 19:56:58.361000+00:00",
+                "date": "2026-02-25",
+                "powerConsumed": 8.09,
+                "waterUsed": 219
+            },
+            "2026-02-26": {
+                "timestamp": "2026-03-01 19:56:59.650000+00:00",
+                "date": "2026-02-26",
+                "powerConsumed": 10.68,
+                "waterUsed": 252
+            },
+            "2026-02-27": {
+                "timestamp": "2026-03-01 19:57:00.063000+00:00",
+                "date": "2026-02-27",
+                "powerConsumed": 13.68,
+                "waterUsed": 110
+            },
+            "2026-02-28": {
+                "timestamp": "2026-03-01 19:57:01.418000+00:00",
+                "date": "2026-02-28",
+                "powerConsumed": 5.11,
+                "waterUsed": 262
+            },
+            "2026-03-01": {
+                "timestamp": "2026-03-01 19:57:01.795000+00:00",
+                "date": "2026-03-01",
+                "powerConsumed": 10.04,
+                "waterUsed": 215
+            }
+        },
+        "analytics_monthly": {
+            "2026-01": {
+                "month": "2026-01",
+                "powerConsumed": 13.39,
+                "waterUsed": 430
+            },
+            "2026-02": {
+                "month": "2026-02",
+                "powerConsumed": 269.99,
+                "waterUsed": 7683
+            },
+            "2026-03": {
+                "month": "2026-03",
+                "powerConsumed": 10.04,
+                "waterUsed": 215
+            }
+        },
+        "analytics_yearly": {
+            "2026": {
+                "year": "2026",
+                "powerConsumed": 293.42,
+                "waterUsed": 8328
+            }
+        },
+        "dailyStats": {
+            "2026-03-02": {
+                "date": "2026-03-02",
+                "totalWaterFlowed": 1000.0,
+                "water_flowed_today": 1000.0,
+                "timestamp": 1772392853508
+            }
+        },
+        "motor_status": {
+            "CRYUVgxsTP05ig8QxEMJ": {
+                "motor_status": "OFF",
+                "timestamp": 1772392902314
+            },
+            "Dw7V38vaUrgIylo5YhTU": {
+                "motor_status": "ON",
+                "timestamp": 1772392925687
+            }
+        },
+        "notifications": {
+            "B2HwYQIibWw3afjvg9Th": {
+                "time": "04:09 PM",
+                "isRead": true,
+                "message": "hi how are you",
+                "title": "Gopika sending",
+                "date": "03/04/2026",
+                "timestamp": 1772620791175,
+                "read": true
+            },
+            "C9NiV0x75Cyv2QRiyIOm": {
+                "time": "11:21 PM",
+                "isRead": true,
+                "message": "hello",
+                "title": "alert",
+                "date": "03/02/2026",
+                "timestamp": 1772473901527,
+                "read": true
+            },
+            "YNMftY4yfD0N97BYseBb": {
+                "time": "04:12 PM",
+                "isRead": true,
+                "message": "kanishka is ill",
+                "title": "alert",
+                "date": "03/04/2026",
+                "timestamp": 1772620953438,
+                "read": true
+            },
+            "avCqkiB9Ce5Ki0bZmoe3": {
+                "time": "11:21 PM",
+                "isRead": true,
+                "message": "adfg",
+                "title": "hi",
+                "date": "03/02/2026",
+                "timestamp": 1772473884391,
+                "read": true
+            },
+            "o3qZkjlfBFf99iZXwcLU": {
+                "time": "12:36 AM",
+                "isRead": true,
+                "message": "Soil moisture optimal. Water flow terminated.",
+                "title": "Irrigation Stopped",
+                "date": "03/02/2026",
+                "timestamp": 1772391976766,
+                "read": true
+            },
+            "oR2pLD0xHPbOMvk2TGQ5": {
+                "time": "10:32 PM",
+                "isRead": true,
+                "message": "hi da boi",
+                "title": "alert",
+                "date": "03/02/2026",
+                "timestamp": 1772470953417,
+                "read": true
+            },
+            "qrRTGa14KQ81yqwCXeQN": {
+                "time": "04:11 PM",
+                "isRead": true,
+                "message": "hi how are you",
+                "title": "gopika sending",
+                "date": "03/04/2026",
+                "timestamp": 1772620900018,
+                "read": true
+            }
+        },
+        "waterSource": {
+            "sensor": {
+                "levelPercentage": 90.0,
+                "status": "Healthy",
+                "timestamp": 1772492998886
+            }
+        }
+    }
+}

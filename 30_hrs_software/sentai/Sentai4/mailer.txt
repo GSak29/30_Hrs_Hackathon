@@ -1,0 +1,96 @@
+const nodemailer = require("nodemailer");
+require("dotenv").config();
+
+/**
+ * Mailer service using Nodemailer.
+ * Requires SMTP_HOST, SMTP_PORT, SMTP_USER, and SMTP_PASS in .env
+ */
+const transporter = nodemailer.createTransport({
+    host: process.env.SMTP_HOST || "smtp.gmail.com",
+    port: parseInt(process.env.SMTP_PORT) || 587,
+    secure: process.env.SMTP_SECURE === "true", // true for 465, false for other ports
+    auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
+    },
+});
+
+/**
+ * Sends a full ticket analysis notification (Alert).
+ */
+async function sendTicketNotification(toEmail, ticketData) {
+    const { ticket, predictions, nlp_insights } = ticketData;
+    const mailOptions = {
+        from: `"Sentai Intelligence" <${process.env.SMTP_USER}>`,
+        to: toEmail,
+        subject: `⚠️ Support Ticket Alert: ${predictions.category}`,
+        html: `
+            <div style="font-family: sans-serif; max-width: 600px; border: 1px solid #eee; padding: 20px;">
+                <h2 style="color: #2c3e50;">Support Ticket Analysis</h2>
+                <p><strong>Original Issue:</strong> ${ticket}</p>
+                <hr />
+                <p><strong>AI Summary:</strong> ${nlp_insights.summary}</p>
+                <div style="background: #f9f9f9; padding: 15px; border-radius: 5px;">
+                    <p><strong>Category:</strong> ${predictions.category}</p>
+                    <p><strong>Priority:</strong> <span style="color: ${predictions.priority === 'High' ? 'red' : 'green'};">${predictions.priority}</span></p>
+                </div>
+            </div>
+        `,
+    };
+    return transporter.sendMail(mailOptions);
+}
+
+/**
+ * Sends ONLY the suggested resolution (Automated Reply) to a customer.
+ */
+async function sendResolutionEmail(toEmail, resolution, category) {
+    const mailOptions = {
+        from: `"Support Desk" <${process.env.SMTP_USER}>`,
+        to: toEmail,
+        subject: `Support Resolution: ${category}`,
+        html: `
+            <div style="font-family: sans-serif; max-width: 600px; line-height: 1.6; color: #333; padding: 20px; border: 1px solid #eee; border-radius: 8px;">
+                <p style="font-size: 1.1em; color: #000;">${resolution}</p>
+                <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 10px; color: #888; font-size: 0.85em;">
+                    Sent via Sentai Super Mailer
+                </div>
+            </div>
+        `,
+    };
+    return transporter.sendMail(mailOptions);
+}
+
+// If run directly, handle CLI arguments or send test email
+if (require.main === module) {
+    const args = process.argv.slice(2);
+    if (args.length >= 2) {
+        const [recipient, content, category, type] = args;
+
+        if (type === "alert") {
+            // Keep original Alert logic for internal notifications
+            sendTicketNotification(recipient, {
+                ticket: content,
+                predictions: { category, priority: "High" },
+                nlp_insights: { summary: "AI High Priority Alert" }
+            }).catch(err => console.error(err));
+        } else {
+            // Resolution logic for customers
+            sendResolutionEmail(recipient, content, category)
+                .then(info => console.log("Resolution sent: " + info.messageId))
+                .catch(err => console.error(err));
+        }
+    } else if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
+        console.log("Skipping test email: No SMTP credentials found in .env");
+    } else {
+        const testData = {
+            ticket: "Test ticket for mailer setup.",
+            predictions: { category: "Feature Request", priority: "Low" },
+            nlp_insights: { summary: "Setup test for nodemailer.", conversation_sentiment: "NEUTRAL", sentiment_score: 0.5, emotion: { label: "happy" } }
+        };
+        sendTicketNotification(process.env.SMTP_USER, testData)
+            .then(() => console.log("Test email complete."))
+            .catch(err => console.error(err));
+    }
+}
+
+module.exports = { sendTicketNotification, sendResolutionEmail };

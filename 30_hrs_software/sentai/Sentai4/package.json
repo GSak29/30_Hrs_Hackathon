@@ -1,0 +1,25 @@
+{
+  "name": "sentai4",
+  "version": "1.0.0",
+  "description": "",
+  "main": "mailer.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GSak29/Sentain.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/GSak29/Sentain/issues"
+  },
+  "homepage": "https://github.com/GSak29/Sentain#readme",
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "nodemailer": "^8.0.1"
+  }
+}

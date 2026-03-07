@@ -1,0 +1,40 @@
+Analyzing farm_care...                                          
+
+warning - Unused import: 'package:flutter/foundation.dart' - lib\firebase_options.dart:2:8 - unused_import
+   info - Parameter 'key' could be a super parameter - lib\main.dart:120:9 - use_super_parameters
+   info - 'background' is deprecated and shouldn't be used. Use surface instead. This feature was deprecated after v3.18.0-0.1.pre - lib\main.dart:131:11 - deprecated_member_use
+   info - Parameter 'key' could be a super parameter - lib\screens\analytics.dart:15:9 - use_super_parameters
+   info - Unnecessary braces in a string interpolation - lib\screens\analytics.dart:53:51 - unnecessary_brace_in_string_interps
+   info - 'Share' is deprecated and shouldn't be used. Use SharePlus instead - lib\screens\analytics.dart:58:15 - deprecated_member_use
+   info - 'shareXFiles' is deprecated and shouldn't be used. Use SharePlus.instance.share() instead - lib\screens\analytics.dart:58:21 - deprecated_member_use
+warning - The operand can't be 'null', so the condition is always 'true' - lib\screens\analytics.dart:158:17 - unnecessary_null_comparison
+   info - Unnecessary braces in a string interpolation - lib\screens\analytics.dart:161:55 - unnecessary_brace_in_string_interps
+   info - 'Share' is deprecated and shouldn't be used. Use SharePlus instead - lib\screens\analytics.dart:165:15 - deprecated_member_use
+   info - 'shareXFiles' is deprecated and shouldn't be used. Use SharePlus.instance.share() instead - lib\screens\analytics.dart:165:21 - deprecated_member_use
+   info - Use a 'SizedBox' to add whitespace to a layout - lib\screens\analytics.dart:415:28 - sized_box_for_whitespace
+   info - Use a 'SizedBox' to add whitespace to a layout - lib\screens\analytics.dart:437:28 - sized_box_for_whitespace
+   info - Statements in an if should be enclosed in a block - lib\screens\analytics.dart:499:19 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\screens\analytics.dart:505:21 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block - lib\screens\analytics.dart:509:21 - curly_braces_in_flow_control_structures
+   info - Parameter 'key' could be a super parameter - lib\screens\dashboard.dart:12:9 - use_super_parameters
+  error - Undefined name 'FirebaseFirestore' - lib\screens\dashboard.dart:63:5 - undefined_identifier
+   info - 'desiredAccuracy' is deprecated and shouldn't be used. use settings parameter with AndroidSettings, AppleSettings, WebSettings, or LocationSettings - lib\screens\dashboard.dart:91:11 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\dashboard.dart:462:50 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\dashboard.dart:480:71 - deprecated_member_use
+   info - Parameter 'key' could be a super parameter - lib\screens\layout.dart:13:9 - use_super_parameters
+warning - Unused import: 'layout.dart' - lib\screens\login.dart:8:8 - unused_import
+   info - Parameter 'key' could be a super parameter - lib\screens\login.dart:11:9 - use_super_parameters
+   info - Parameter 'key' could be a super parameter - lib\screens\motor_control.dart:9:9 - use_super_parameters
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\motor_control.dart:324:38 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\motor_control.dart:350:43 - deprecated_member_use
+warning - Unused import: '../widgets/glass_panel.dart' - lib\screens\settings.dart:6:8 - unused_import
+warning - Unused import: 'login.dart' - lib\screens\settings.dart:7:8 - unused_import
+   info - Parameter 'key' could be a super parameter - lib\screens\settings.dart:10:9 - use_super_parameters
+   info - The private field _selectedIds could be 'final' - lib\screens\settings.dart:22:15 - prefer_final_fields
+warning - The declaration '_handleLogout' isn't referenced - lib\screens\settings.dart:44:16 - unused_element
+   info - Unnecessary use of 'toList' in a spread - lib\screens\settings.dart:252:63 - unnecessary_to_list_in_spreads
+   info - Parameter 'key' could be a super parameter - lib\widgets\custom_button.dart:12:9 - use_super_parameters
+   info - Parameter 'key' could be a super parameter - lib\widgets\glass_input.dart:11:9 - use_super_parameters
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\glass_input.dart:36:33 - deprecated_member_use
+   info - Parameter 'key' could be a super parameter - lib\widgets\glass_panel.dart:15:9 - use_super_parameters
+

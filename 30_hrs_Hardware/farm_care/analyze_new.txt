@@ -1,0 +1,60 @@
+Resolving dependencies...
+Downloading packages...
+  _flutterfire_internals 1.3.66 (1.3.67 available)
+  archive 3.6.1 (4.0.9 available)
+  cloud_firestore 6.1.2 (6.1.3 available)
+  cloud_firestore_platform_interface 7.0.6 (7.0.7 available)
+  cloud_firestore_web 5.1.2 (5.1.3 available)
+  firebase_auth 6.1.4 (6.2.0 available)
+  firebase_auth_platform_interface 8.1.6 (8.1.7 available)
+  firebase_auth_web 6.1.2 (6.1.3 available)
+  firebase_core 4.4.0 (4.5.0 available)
+  firebase_core_web 3.4.0 (3.5.0 available)
+  firebase_database 12.1.3 (12.1.4 available)
+  firebase_database_platform_interface 0.3.0+2 (0.3.0+3 available)
+  firebase_database_web 0.2.7+3 (0.2.7+4 available)
+  matcher 0.12.18 (0.12.19 available)
+  meta 1.17.0 (1.18.1 available)
+  test_api 0.7.9 (0.7.10 available)
+  timezone 0.10.1 (0.11.0 available)
+  win32 5.15.0 (6.0.0 available)
+Got dependencies!
+18 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing farm_care...                                          
+
+warning - Unused import: 'package:flutter/foundation.dart' - lib\firebase_options.dart:2:8 - unused_import
+   info - Parameter 'key' could be a super parameter - lib\main.dart:18:9 - use_super_parameters
+   info - 'background' is deprecated and shouldn't be used. Use surface instead. This feature was deprecated after v3.18.0-0.1.pre - lib\main.dart:29:11 - deprecated_member_use
+   info - Parameter 'key' could be a super parameter - lib\screens\analytics.dart:15:9 - use_super_parameters
+  error - The constructor being called isn't a const constructor - lib\screens\analytics.dart:36:9 - const_with_non_const
+  error - The constructor being called isn't a const constructor - lib\screens\analytics.dart:37:9 - const_with_non_const
+  error - The constructor being called isn't a const constructor - lib\screens\analytics.dart:38:9 - const_with_non_const
+   info - Unnecessary braces in a string interpolation - lib\screens\analytics.dart:52:64 - unnecessary_brace_in_string_interps
+   info - 'Share' is deprecated and shouldn't be used. Use SharePlus instead - lib\screens\analytics.dart:57:15 - deprecated_member_use
+   info - 'shareXFiles' is deprecated and shouldn't be used. Use SharePlus.instance.share() instead - lib\screens\analytics.dart:57:21 - deprecated_member_use
+   info - Unnecessary braces in a string interpolation - lib\screens\analytics.dart:69:82 - unnecessary_brace_in_string_interps
+   info - 'Share' is deprecated and shouldn't be used. Use SharePlus instead - lib\screens\analytics.dart:72:15 - deprecated_member_use
+   info - 'shareXFiles' is deprecated and shouldn't be used. Use SharePlus.instance.share() instead - lib\screens\analytics.dart:72:21 - deprecated_member_use
+  error - 'Border' isn't a function - lib\screens\analytics.dart:237:29 - invocation_of_non_function
+  error - The name 'Border' is defined in the libraries 'package:excel/excel.dart' and 'package:flutter/src/painting/box_border.dart (via package:flutter/material.dart)' - lib\screens\analytics.dart:237:29 - ambiguous_import
+   info - Use a 'SizedBox' to add whitespace to a layout - lib\screens\analytics.dart:271:28 - sized_box_for_whitespace
+   info - Use a 'SizedBox' to add whitespace to a layout - lib\screens\analytics.dart:288:28 - sized_box_for_whitespace
+   info - Parameter 'key' could be a super parameter - lib\screens\dashboard.dart:9:9 - use_super_parameters
+   info - 'desiredAccuracy' is deprecated and shouldn't be used. use settings parameter with AndroidSettings, AppleSettings, WebSettings, or LocationSettings - lib\screens\dashboard.dart:69:11 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\dashboard.dart:381:50 - deprecated_member_use
+   info - Parameter 'key' could be a super parameter - lib\screens\layout.dart:11:9 - use_super_parameters
+warning - Unused import: 'layout.dart' - lib\screens\login.dart:8:8 - unused_import
+   info - Parameter 'key' could be a super parameter - lib\screens\login.dart:11:9 - use_super_parameters
+   info - Parameter 'key' could be a super parameter - lib\screens\motor_control.dart:8:9 - use_super_parameters
+warning - Unused import: 'login.dart' - lib\screens\settings.dart:7:8 - unused_import
+   info - Parameter 'key' could be a super parameter - lib\screens\settings.dart:10:9 - use_super_parameters
+   info - The private field _selectedIds could be 'final' - lib\screens\settings.dart:22:15 - prefer_final_fields
+warning - The declaration '_handleLogout' isn't referenced - lib\screens\settings.dart:48:16 - unused_element
+   info - 'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre - lib\screens\settings.dart:132:17 - deprecated_member_use
+   info - Unnecessary use of 'toList' in a spread - lib\screens\settings.dart:207:63 - unnecessary_to_list_in_spreads
+   info - Parameter 'key' could be a super parameter - lib\widgets\custom_button.dart:12:9 - use_super_parameters
+   info - Parameter 'key' could be a super parameter - lib\widgets\glass_input.dart:11:9 - use_super_parameters
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\glass_input.dart:36:33 - deprecated_member_use
+   info - Parameter 'key' could be a super parameter - lib\widgets\glass_panel.dart:15:9 - use_super_parameters
+

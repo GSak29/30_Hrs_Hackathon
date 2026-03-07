@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sentai — Enterprise Conversational Intelligence Engine</title>
+    <meta name="description"
+        content="AI-powered customer support ticket analysis with multi-label intent detection, sentiment analysis, and auto-resolution drafting." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        sentai: {
+                            50: '#eef7ff', 100: '#d9edff', 200: '#bce0ff',
+                            300: '#8eceff', 400: '#59b2ff', 500: '#3390ff',
+                            600: '#1a6ff5', 700: '#1459e1', 800: '#1748b6',
+                            900: '#193f8f', 950: '#142857',
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .glow {
+            box-shadow: 0 0 60px -12px rgba(51, 144, 255, 0.25);
+        }
+
+        .glow-sm {
+            box-shadow: 0 0 30px -8px rgba(51, 144, 255, 0.15);
+        }
+
+        .upload-zone {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .upload-zone.drag-over {
+            border-color: #3390ff;
+            background: rgba(51, 144, 255, 0.08);
+            transform: scale(1.01);
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.8);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(2.2);
+                opacity: 0;
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.04), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 1.8s infinite;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .slide-up {
+            animation: slideUp 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateY(24px);
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 40px -10px rgba(51, 144, 255, 0.2);
+        }
+
+        .stat-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .table-row {
+            transition: background 0.15s ease;
+        }
+
+        .table-row:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .badge {
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-weight: 600;
+            letter-spacing: 0.025em;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2.5px solid rgba(255, 255, 255, 0.15);
+            border-top-color: #3390ff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .progress-bar {
+            transition: width 0.4s ease;
+        }
+
+        .tab-btn {
+            transition: all 0.25s ease;
+        }
+
+        .tab-btn.active {
+            color: #3390ff;
+            border-color: #3390ff;
+            background: rgba(51, 144, 255, 0.06);
+        }
+
+        .tab-btn:not(.active) {
+            color: #6b7280;
+            border-color: transparent;
+        }
+
+        .tab-btn:not(.active):hover {
+            color: #9ca3af;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .input-field {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-field:focus {
+            border-color: rgba(51, 144, 255, 0.4);
+            box-shadow: 0 0 0 3px rgba(51, 144, 255, 0.08);
+            outline: none;
+        }
+
+        .result-metric {
+            transition: transform 0.2s ease;
+        }
+
+        .result-metric:hover {
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+
+<body class="bg-[#0a0e1a] text-gray-200 min-h-screen antialiased">
+
+    <!-- Ambient Background -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-sentai-600/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 -left-48 w-80 h-80 bg-indigo-600/8 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/3 w-72 h-72 bg-cyan-600/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="relative z-10">
+        <!-- Header -->
+        <header class="border-b border-white/5">
+            <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-9 h-9 rounded-lg bg-gradient-to-br from-sentai-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sentai-500/20">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-white tracking-tight">Sentai</h1>
+                        <p class="text-[0.65rem] text-gray-500 font-medium tracking-wider uppercase">Enterprise
+                            Intelligence Engine</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        System Online
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-6 py-10">
+            <!-- Input Section -->
+            <section id="upload-section" class="fade-in">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-extrabold text-white mb-3 tracking-tight">
+                        Conversational Intelligence
+                        <span class="bg-gradient-to-r from-sentai-400 to-cyan-400 bg-clip-text text-transparent"> &
+                            Auto-Resolution</span>
+                    </h2>
+                    <p class="text-gray-400 max-w-xl mx-auto text-sm leading-relaxed">
+                        Upload a CSV of support tickets or paste a single ticket description. Our AI engine extracts
+                        intent, sentiment, urgency, risk scores, and drafts resolution emails.
+                    </p>
+                </div>
+
+                <div class="max-w-2xl mx-auto">
+                    <!-- Tab Switcher -->
+                    <div class="flex gap-1 p-1 glass-card rounded-xl mb-6">
+                        <button type="button" id="tab-csv"
+                            class="tab-btn active flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold border-b-2 flex items-center justify-center gap-2"
+                            onclick="switchTab('csv')">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            CSV Upload
+                        </button>
+                        <button type="button" id="tab-text"
+                            class="tab-btn flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold border-b-2 flex items-center justify-center gap-2"
+                            onclick="switchTab('text')">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                            Text Input
+                        </button>
+                    </div>
+
+                    <!-- CSV Tab Content -->
+                    <div id="panel-csv">
+                        <form id="upload-form" enctype="multipart/form-data">
+                            <div id="drop-zone"
+                                class="upload-zone glass rounded-2xl p-12 text-center cursor-pointer border-2 border-dashed border-white/10 hover:border-sentai-500/40 group">
+                                <div class="mb-4">
+                                    <div
+                                        class="w-16 h-16 mx-auto rounded-2xl bg-sentai-500/10 flex items-center justify-center group-hover:bg-sentai-500/15 transition-colors">
+                                        <svg class="w-8 h-8 text-sentai-400" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <p class="text-sm font-medium text-gray-300 mb-1">Drop your CSV file here or <span
+                                        class="text-sentai-400 underline underline-offset-2">browse</span></p>
+                                <p class="text-xs text-gray-500">Supports .csv files up to 100 MB</p>
+                                <input type="file" id="file-input" name="file" accept=".csv" class="hidden" />
+                            </div>
+
+                            <!-- File preview -->
+                            <div id="file-preview"
+                                class="hidden mt-4 glass-card rounded-xl p-4 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-sentai-500/15 flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-sentai-400" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p id="file-name" class="text-sm font-medium text-white"></p>
+                                        <p id="file-size" class="text-xs text-gray-500"></p>
+                                    </div>
+                                </div>
+                                <button type="button" id="remove-file"
+                                    class="text-gray-500 hover:text-red-400 transition-colors p-1">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <!-- Row limit -->
+                            <div class="mt-4 flex items-center justify-between glass-card rounded-xl p-4">
+                                <div>
+                                    <label for="row-limit" class="text-sm font-medium text-gray-300">Process
+                                        rows</label>
+                                    <p class="text-xs text-gray-500">Limit for faster demo processing</p>
+                                </div>
+                                <input type="number" id="row-limit" value="50" min="1" max="10000"
+                                    class="w-24 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white text-center focus:outline-none focus:border-sentai-500/50 focus:ring-1 focus:ring-sentai-500/20" />
+                            </div>
+
+                            <!-- Submit button -->
+                            <button type="submit" id="submit-btn"
+                                class="mt-6 w-full py-3.5 px-6 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-sentai-600 to-indigo-600 hover:from-sentai-500 hover:to-indigo-500 transition-all duration-300 shadow-lg shadow-sentai-600/20 hover:shadow-sentai-500/30 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                                disabled>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                                Analyze Tickets
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Text Tab Content -->
+                    <div id="panel-text" class="hidden">
+                        <form id="text-form">
+                            <div class="mb-5">
+                                <label for="text-input" class="block text-sm font-medium text-gray-300 mb-2">Paste your
+                                    support message</label>
+                                <textarea id="text-input" rows="7"
+                                    placeholder="e.g. I was charged twice this month and need an immediate refund or I will cancel my subscription..."
+                                    class="input-field w-full rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 resize-y leading-relaxed"></textarea>
+                                <p class="mt-2 text-xs text-gray-600">The AI will auto-detect intent, sentiment,
+                                    urgency, escalation risk, and draft a resolution.</p>
+                            </div>
+                            <button type="submit" id="text-submit-btn"
+                                class="w-full py-3.5 px-6 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-sentai-600 to-indigo-600 hover:from-sentai-500 hover:to-indigo-500 transition-all duration-300 shadow-lg shadow-sentai-600/20 hover:shadow-sentai-500/30 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                                disabled>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                                Analyze with AI
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Processing State -->
+            <section id="processing-section" class="hidden mt-10 fade-in">
+                <div class="max-w-lg mx-auto glass rounded-2xl p-8 text-center glow">
+                    <div class="flex justify-center mb-5">
+                        <div class="relative">
+                            <div class="spinner w-12 h-12 border-[3px]"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-sentai-400" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Processing Intelligence</h3>
+                    <p id="processing-status" class="text-sm text-gray-400 mb-5">Analyzing with Sentai AI...</p>
+                    <div class="w-full bg-white/5 rounded-full h-1.5 overflow-hidden">
+                        <div id="progress-bar"
+                            class="progress-bar h-full bg-gradient-to-r from-sentai-500 to-cyan-400 rounded-full"
+                            style="width: 15%"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error State -->
+            <section id="error-section" class="hidden mt-10 fade-in">
+                <div class="max-w-lg mx-auto glass rounded-2xl p-8 text-center border border-red-500/20">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-red-500/10 flex items-center justify-center mb-4">
+                        <svg class="w-7 h-7 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-red-300 mb-2">Processing Error</h3>
+                    <p id="error-message" class="text-sm text-gray-400"></p>
+                    <button onclick="resetUI()"
+                        class="mt-5 px-5 py-2 rounded-lg text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 transition-colors">
+                        Try Again
+                    </button>
+                </div>
+            </section>
+
+            <!-- Single Text Result Section -->
+            <section id="text-result-section" class="hidden mt-10 fade-in">
+                <div class="max-w-3xl mx-auto">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sentai-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                            </svg>
+                            Ticket Intelligence Report
+                        </h3>
+                        <button onclick="resetUI()"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 transition-colors">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4" />
+                            </svg>
+                            Analyze Another
+                        </button>
+                    </div>
+
+                    <!-- Ticket ID + Risk Banner -->
+                    <div id="text-result-banner"
+                        class="glass-card rounded-xl p-4 mb-5 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <span class="font-mono text-xs text-sentai-400" id="tr-ticket-id"></span>
+                            <span class="text-gray-500">•</span>
+                            <span class="text-sm text-white font-medium" id="tr-customer"></span>
+                            <span class="text-gray-500">•</span>
+                            <span class="text-sm text-gray-400" id="tr-product"></span>
+                        </div>
+                        <span id="tr-risk-badge" class="badge text-xs"></span>
+                    </div>
+
+                    <!-- Metric Cards Row -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-5">
+                        <div class="result-metric glass-card rounded-xl p-4 text-center">
+                            <p class="text-[0.65rem] text-gray-500 uppercase tracking-wider font-semibold mb-1">Priority
+                                Score</p>
+                            <p id="tr-priority" class="text-3xl font-extrabold text-white"></p>
+                            <p class="text-[0.6rem] text-gray-600 mt-0.5">out of 100</p>
+                        </div>
+                        <div class="result-metric glass-card rounded-xl p-4 text-center">
+                            <p class="text-[0.65rem] text-gray-500 uppercase tracking-wider font-semibold mb-1">
+                                Sentiment</p>
+                            <p id="tr-sentiment" class="text-lg font-bold"></p>
+                            <p id="tr-sentiment-score" class="text-xs text-gray-500 mt-0.5"></p>
+                        </div>
+                        <div class="result-metric glass-card rounded-xl p-4 text-center">
+                            <p class="text-[0.65rem] text-gray-500 uppercase tracking-wider font-semibold mb-1">Urgency
+                            </p>
+                            <p id="tr-urgency" class="text-3xl font-extrabold text-white"></p>
+                            <p class="text-[0.6rem] text-gray-600 mt-0.5">out of 100</p>
+                        </div>
+                        <div class="result-metric glass-card rounded-xl p-4 text-center">
+                            <p class="text-[0.65rem] text-gray-500 uppercase tracking-wider font-semibold mb-1">
+                                Escalation Risk</p>
+                            <p id="tr-esc-risk" class="text-3xl font-extrabold"></p>
+                            <p id="tr-flip-badge" class="mt-1"></p>
+                        </div>
+                    </div>
+
+                    <!-- Intent Labels -->
+                    <div class="glass-card rounded-xl p-4 mb-5">
+                        <p class="text-[0.65rem] text-gray-500 uppercase tracking-wider font-semibold mb-2">Detected
+                            Intents</p>
+                        <div id="tr-intents" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <!-- Summary & Suggested Resolution -->
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="glass-card rounded-xl p-5">
+                            <p
+                                class="text-[0.65rem] text-gray-500 uppercase tracking-wider font-semibold mb-2 flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                                AI Summary
+                            </p>
+                            <p id="tr-summary" class="text-sm text-gray-300 leading-relaxed"></p>
+                        </div>
+                        <div class="glass-card rounded-xl p-5">
+                            <p
+                                class="text-[0.65rem] text-gray-500 uppercase tracking-wider font-semibold mb-2 flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                                Suggested Resolution
+                            </p>
+                            <p id="tr-resolution" class="text-sm text-gray-300 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CSV Results Section -->
+            <section id="results-section" class="hidden mt-10">
+                <!-- Summary Cards -->
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8 slide-up">
+                    <div class="stat-card glass-card rounded-xl p-5">
+                        <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Total Processed</p>
+                        <p id="stat-total" class="text-2xl font-extrabold text-white">0</p>
+                    </div>
+                    <div class="stat-card glass-card rounded-xl p-5 border-l-2 border-red-500/50">
+                        <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">High Risk</p>
+                        <p id="stat-high" class="text-2xl font-extrabold text-red-400">0</p>
+                    </div>
+                    <div class="stat-card glass-card rounded-xl p-5 border-l-2 border-amber-500/50">
+                        <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Medium Risk</p>
+                        <p id="stat-medium" class="text-2xl font-extrabold text-amber-400">0</p>
+                    </div>
+                    <div class="stat-card glass-card rounded-xl p-5 border-l-2 border-emerald-500/50">
+                        <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Low Risk</p>
+                        <p id="stat-low" class="text-2xl font-extrabold text-emerald-400">0</p>
+                    </div>
+                    <div class="stat-card glass-card rounded-xl p-5 border-l-2 border-purple-500/50">
+                        <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Sentiment Flips</p>
+                        <p id="stat-flips" class="text-2xl font-extrabold text-purple-400">0</p>
+                    </div>
+                </div>
+
+                <!-- Download Button -->
+                <div class="flex items-center justify-between mb-6 slide-up" style="animation-delay: 0.1s">
+                    <h3 class="text-lg font-bold text-white">
+                        <span class="text-red-400">⚠</span> High Risk Tickets
+                    </h3>
+                    <div class="flex items-center gap-3">
+                        <button onclick="resetUI()"
+                            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 transition-colors">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4" />
+                            </svg>
+                            New Analysis
+                        </button>
+                        <a id="download-btn" href="#" download
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-600/20 transition-all duration-300">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
+                            Download Enriched CSV
+                        </a>
+                    </div>
+                </div>
+
+                <!-- High Risk Table -->
+                <div class="glass-card rounded-2xl overflow-hidden slide-up" style="animation-delay: 0.2s">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b border-white/5">
+                                    <th
+                                        class="text-left px-5 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                                        Ticket ID</th>
+                                    <th
+                                        class="text-left px-5 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                                        Customer</th>
+                                    <th
+                                        class="text-left px-5 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                                        Product</th>
+                                    <th
+                                        class="text-left px-5 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                                        Intent</th>
+                                    <th
+                                        class="text-center px-5 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                                        Priority</th>
+                                    <th
+                                        class="text-center px-5 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                                        Sentiment</th>
+                                    <th
+                                        class="text-center px-5 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                                        Esc. Risk</th>
+                                    <th
+                                        class="text-center px-5 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                                        Flip</th>
+                                    <th
+                                        class="text-left px-5 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                                        Summary</th>
+                                </tr>
+                            </thead>
+                            <tbody id="results-table"></tbody>
+                        </table>
+                    </div>
+                    <div id="no-high-risk" class="hidden p-12 text-center">
+                        <div
+                            class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-3">
+                            <svg class="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <p class="text-sm text-gray-400">No high-risk tickets detected. All clear!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="border-t border-white/5 mt-16">
+            <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between text-xs text-gray-600">
+                <p>Sentai Intelligence Engine &middot; Powered by Sentai AI</p>
+                <p>Built for Enterprise Decision-Making</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ----------------------------------------------------------------
+        // State & DOM refs
+        // ----------------------------------------------------------------
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const filePreview = document.getElementById('file-preview');
+        const fileName = document.getElementById('file-name');
+        const fileSize = document.getElementById('file-size');
+        const removeFile = document.getElementById('remove-file');
+        const submitBtn = document.getElementById('submit-btn');
+        const uploadForm = document.getElementById('upload-form');
+        const rowLimitInput = document.getElementById('row-limit');
+        const uploadSection = document.getElementById('upload-section');
+        const processingSection = document.getElementById('processing-section');
+        const errorSection = document.getElementById('error-section');
+        const resultsSection = document.getElementById('results-section');
+        const textResultSection = document.getElementById('text-result-section');
+        const textForm = document.getElementById('text-form');
+        const textInput = document.getElementById('text-input');
+        const textSubmitBtn = document.getElementById('text-submit-btn');
+
+        let selectedFile = null;
+        let activeTab = 'csv';
+
+        // ----------------------------------------------------------------
+        // Tab Switching
+        // ----------------------------------------------------------------
+        function switchTab(tab) {
+            activeTab = tab;
+            document.getElementById('tab-csv').classList.toggle('active', tab === 'csv');
+            document.getElementById('tab-text').classList.toggle('active', tab === 'text');
+            document.getElementById('panel-csv').classList.toggle('hidden', tab !== 'csv');
+            document.getElementById('panel-text').classList.toggle('hidden', tab !== 'text');
+        }
+
+        // ----------------------------------------------------------------
+        // Text input validation — enable/disable submit
+        // ----------------------------------------------------------------
+        textInput.addEventListener('input', () => {
+            textSubmitBtn.disabled = !textInput.value.trim();
+        });
+
+        // ----------------------------------------------------------------
+        // Drag & Drop
+        // ----------------------------------------------------------------
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        ['dragenter', 'dragover'].forEach(e => {
+            dropZone.addEventListener(e, ev => { ev.preventDefault(); dropZone.classList.add('drag-over'); });
+        });
+        ['dragleave', 'drop'].forEach(e => {
+            dropZone.addEventListener(e, ev => { ev.preventDefault(); dropZone.classList.remove('drag-over'); });
+        });
+        dropZone.addEventListener('drop', e => {
+            const files = e.dataTransfer.files;
+            if (files.length && files[0].name.toLowerCase().endsWith('.csv')) {
+                handleFile(files[0]);
+            }
+        });
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length) handleFile(fileInput.files[0]);
+        });
+
+        function handleFile(file) {
+            selectedFile = file;
+            fileName.textContent = file.name;
+            fileSize.textContent = formatBytes(file.size);
+            filePreview.classList.remove('hidden');
+            submitBtn.disabled = false;
+        }
+
+        removeFile.addEventListener('click', () => {
+            selectedFile = null;
+            fileInput.value = '';
+            filePreview.classList.add('hidden');
+            submitBtn.disabled = true;
+        });
+
+        function formatBytes(b) {
+            if (b < 1024) return b + ' B';
+            if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+            return (b / 1048576).toFixed(1) + ' MB';
+        }
+
+        // ----------------------------------------------------------------
+        // CSV Upload & Process
+        // ----------------------------------------------------------------
+        uploadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!selectedFile) return;
+
+            showSection('processing');
+            animateProgress();
+
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+            const limit = parseInt(rowLimitInput.value, 10) || 50;
+
+            try {
+                const res = await fetch(`/upload?limit=${limit}`, {
+                    method: 'POST',
+                    body: formData,
+                });
+                const data = await res.json();
+
+                if (!res.ok || data.error) {
+                    showError(data.error || 'An unexpected error occurred.');
+                    return;
+                }
+                renderResults(data);
+            } catch (err) {
+                showError('Network error. Please ensure the server is running.');
+            }
+        });
+
+        // ----------------------------------------------------------------
+        // Text Submit & Process
+        // ----------------------------------------------------------------
+        textForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const text = textInput.value.trim();
+            if (!text) return;
+
+            showSection('processing');
+            animateProgress();
+
+            try {
+                const res = await fetch('/analyze-text', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text }),
+                });
+                const data = await res.json();
+
+                if (!res.ok || data.error) {
+                    showError(data.error || 'An unexpected error occurred.');
+                    return;
+                }
+                renderTextResult(data.result);
+            } catch (err) {
+                showError('Network error. Please ensure the server is running.');
+            }
+        });
+
+        // ----------------------------------------------------------------
+        // Progress animation (cosmetic)
+        // ----------------------------------------------------------------
+        let progressInterval;
+        function animateProgress() {
+            const bar = document.getElementById('progress-bar');
+            let w = 15;
+            clearInterval(progressInterval);
+            bar.style.width = w + '%';
+            progressInterval = setInterval(() => {
+                if (w < 90) { w += Math.random() * 3; bar.style.width = Math.min(w, 90) + '%'; }
+            }, 600);
+        }
+        function stopProgress() {
+            clearInterval(progressInterval);
+            document.getElementById('progress-bar').style.width = '100%';
+        }
+
+        // ----------------------------------------------------------------
+        // Section visibility
+        // ----------------------------------------------------------------
+        function showSection(name) {
+            uploadSection.classList.toggle('hidden', name !== 'upload');
+            processingSection.classList.toggle('hidden', name !== 'processing');
+            errorSection.classList.toggle('hidden', name !== 'error');
+            resultsSection.classList.toggle('hidden', name !== 'results');
+            textResultSection.classList.toggle('hidden', name !== 'text-result');
+        }
+
+        function showError(msg) {
+            stopProgress();
+            document.getElementById('error-message').textContent = msg;
+            showSection('error');
+        }
+
+        function resetUI() {
+            selectedFile = null;
+            fileInput.value = '';
+            filePreview.classList.add('hidden');
+            submitBtn.disabled = true;
+            textInput.value = '';
+            textSubmitBtn.disabled = true;
+            showSection('upload');
+        }
+
+        // ----------------------------------------------------------------
+        // Render CSV results
+        // ----------------------------------------------------------------
+        function renderResults(data) {
+            stopProgress();
+
+            const s = data.summary;
+            document.getElementById('stat-total').textContent = s.total_processed;
+            document.getElementById('stat-high').textContent = s.high_risk;
+            document.getElementById('stat-medium').textContent = s.medium_risk;
+            document.getElementById('stat-low').textContent = s.low_risk;
+            document.getElementById('stat-flips').textContent = s.sentiment_flips;
+
+            document.getElementById('download-btn').href = data.download_url;
+
+            const tbody = document.getElementById('results-table');
+            const noHigh = document.getElementById('no-high-risk');
+            tbody.innerHTML = '';
+
+            if (!data.high_risk_tickets || data.high_risk_tickets.length === 0) {
+                noHigh.classList.remove('hidden');
+            } else {
+                noHigh.classList.add('hidden');
+                data.high_risk_tickets.forEach(t => {
+                    const sentClass = t.ai_sentiment === 'Negative' ? 'bg-red-500/15 text-red-400'
+                        : t.ai_sentiment === 'Positive' ? 'bg-emerald-500/15 text-emerald-400'
+                            : 'bg-gray-500/15 text-gray-400';
+                    const escPct = (t.ai_escalation_risk * 100).toFixed(0);
+                    const escColor = escPct >= 70 ? 'text-red-400' : escPct >= 40 ? 'text-amber-400' : 'text-gray-400';
+
+                    tbody.innerHTML += `
+                        <tr class="table-row border-b border-white/[0.03]">
+                            <td class="px-5 py-4 font-mono text-xs text-sentai-400">${t.ticket_id}</td>
+                            <td class="px-5 py-4 text-white font-medium">${t.customer_name}</td>
+                            <td class="px-5 py-4 text-gray-300">${t.product}</td>
+                            <td class="px-5 py-4"><div class="flex flex-wrap gap-1">${t.ai_intent_labels.split(',').map(l => `<span class="badge bg-sentai-500/15 text-sentai-300">${l.trim()}</span>`).join('')}</div></td>
+                            <td class="px-5 py-4 text-center"><span class="font-bold text-red-400">${t.ai_priority_score}</span></td>
+                            <td class="px-5 py-4 text-center"><span class="badge ${sentClass}">${t.ai_sentiment}</span></td>
+                            <td class="px-5 py-4 text-center"><span class="font-semibold ${escColor}">${escPct}%</span></td>
+                            <td class="px-5 py-4 text-center">${t.ai_sentiment_flip ? '<span class="badge bg-purple-500/15 text-purple-400">FLIP</span>' : '<span class="text-gray-600">—</span>'}</td>
+                            <td class="px-5 py-4 text-gray-400 text-xs max-w-xs truncate" title="${t.ai_summary}">${t.ai_summary}</td>
+                        </tr>
+                    `;
+                });
+            }
+            showSection('results');
+        }
+
+        // ----------------------------------------------------------------
+        // Render single text result
+        // ----------------------------------------------------------------
+        function renderTextResult(r) {
+            stopProgress();
+
+            // Banner info
+            document.getElementById('tr-ticket-id').textContent = r.ticket_id;
+            document.getElementById('tr-customer').textContent = r.customer_name;
+            document.getElementById('tr-product').textContent = r.product;
+
+            // Risk badge
+            const riskBadge = document.getElementById('tr-risk-badge');
+            const riskColors = {
+                'High': 'bg-red-500/15 text-red-400 border border-red-500/20',
+                'Medium': 'bg-amber-500/15 text-amber-400 border border-amber-500/20',
+                'Low': 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/20',
+            };
+            riskBadge.className = `badge text-xs px-3 py-1 ${riskColors[r.ai_risk_level] || riskColors['Medium']}`;
+            riskBadge.textContent = r.ai_risk_level + ' Risk';
+
+            // Metrics
+            const priorityEl = document.getElementById('tr-priority');
+            priorityEl.textContent = r.ai_priority_score;
+            priorityEl.className = `text-3xl font-extrabold ${r.ai_priority_score >= 70 ? 'text-red-400' : r.ai_priority_score >= 40 ? 'text-amber-400' : 'text-emerald-400'}`;
+
+            const sentEl = document.getElementById('tr-sentiment');
+            const sentColors = { 'Negative': 'text-red-400', 'Positive': 'text-emerald-400', 'Neutral': 'text-gray-400' };
+            sentEl.textContent = r.ai_sentiment;
+            sentEl.className = `text-lg font-bold ${sentColors[r.ai_sentiment] || 'text-gray-400'}`;
+            document.getElementById('tr-sentiment-score').textContent = `Score: ${r.ai_sentiment_score.toFixed(2)}`;
+
+            document.getElementById('tr-urgency').textContent = r.ai_urgency_score;
+
+            const escEl = document.getElementById('tr-esc-risk');
+            const escPct = (r.ai_escalation_risk * 100).toFixed(0);
+            escEl.textContent = escPct + '%';
+            escEl.className = `text-3xl font-extrabold ${escPct >= 70 ? 'text-red-400' : escPct >= 40 ? 'text-amber-400' : 'text-emerald-400'}`;
+
+            const flipEl = document.getElementById('tr-flip-badge');
+            flipEl.innerHTML = r.ai_sentiment_flip
+                ? '<span class="badge bg-purple-500/15 text-purple-400 border border-purple-500/20">Sentiment Flip Detected</span>'
+                : '<span class="text-xs text-gray-600">No Flip</span>';
+
+            // Intent labels
+            const intentsEl = document.getElementById('tr-intents');
+            intentsEl.innerHTML = r.ai_intent_labels.split(',').map(l =>
+                `<span class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sentai-500/10 text-sentai-300 border border-sentai-500/15">${l.trim()}</span>`
+            ).join('');
+
+            // Summary & Resolution
+            document.getElementById('tr-summary').textContent = r.ai_summary;
+            document.getElementById('tr-resolution').textContent = r.ai_suggested_resolution;
+
+            showSection('text-result');
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Ticket Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f9fafb;
+            --surface-color: #ffffff;
+            --border-color: #e5e7eb;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-tertiary: #6b7280;
+            --accent-black: #000000;
+            --accent-hover: #333333;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --focus-ring: 0 0 0 2px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Panels */
+        .panel {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 32px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent-black);
+            padding-bottom: 16px;
+            margin-bottom: 8px;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            padding: 4px 12px;
+            background: #f3f4f6;
+            border-radius: 9999px;
+            border: 1px solid var(--border-color);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-black);
+            border-radius: 50%;
+        }
+
+        /* Typography */
+        h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        p.subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        /* Form Elements */
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 16px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-family: inherit;
+            resize: vertical;
+            margin-bottom: 16px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-black);
+            box-shadow: var(--focus-ring);
+        }
+
+        button {
+            background: var(--accent-black);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        button:hover {
+            background: var(--accent-hover);
+        }
+
+        /* Alerts */
+        .flash {
+            background: #fffbfa;
+            border: 1px solid #fee2e2;
+            border-left: 4px solid #ef4444;
+            color: #b91c1c;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        /* Results Grid */
+        .results-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .metric-box {
+            border-left: 3px solid var(--border-color);
+            padding: 8px 16px;
+            transition: border-color 0.2s;
+        }
+
+        .metric-box:hover {
+            border-color: var(--accent-black);
+        }
+
+        .metric-label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-tertiary);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .metric-val {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .metric-small {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        
+        .tag {
+            background: #f3f4f6;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* LLM Summary Card */
+        .llm-card {
+            background: #fafafa;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .llm-card h4 {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .llm-card p {
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Subtle Divider */
+        .divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 32px 0;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- App Header -->
+        <header class="header">
+            <h1>Sentai Intelligence</h1>
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                System Active
+            </div>
+        </header>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="flash">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <!-- Input Panel -->
+        <section class="panel">
+            <h2>Ticket Analysis</h2>
+            <p class="subtitle">Enter the support ticket text to generate NLP predictions.</p>
+            <form method="POST">
+                <textarea name="text" placeholder="e.g. My payment failed and I have been waiting for 3 days."
+                    required>{{ text_input }}</textarea>
+                <button type="submit">Process Ticket</button>
+            </form>
+        </section>
+
+        <!-- Results Panel -->
+        {% if result %}
+        <section class="panel">
+            <div class="results-header">
+                <h2>Analysis Results</h2>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-box">
+                    <span class="metric-label">Category</span>
+                    <span class="metric-val">{{ result.predictions.category }}</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-label">Priority</span>
+                    <span class="metric-val">{{ result.predictions.priority }}</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-label">Escalation Threat</span>
+                    <span class="metric-val">{{ result.predictions.escalation }} <span class="metric-small">({{ result.predictions.escalation_risk }}%)</span></span>
+                </div>
+
+                <div class="metric-box">
+                    <span class="metric-label">Urgency Score</span>
+                    <span class="metric-val">{{ result.predictions.urgency_score }}</span>
+                </div>
+
+                <div class="metric-box">
+                    <span class="metric-label">Risk Score</span>
+                    <span class="metric-val">{{ result.predictions.risk_score }} / 100</span>
+                </div>
+
+                <div class="metric-box" style="grid-column: span 2;">
+                    <span class="metric-label">Identified Intents</span>
+                    <div class="tag-list">
+                        {% for intent in result.predictions.intents %}
+                            <span class="tag">{{ intent }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="metric-box">
+                    <span class="metric-label">Sentiment</span>
+                    <span class="metric-val">
+                        {% if result.nlp_insights and result.nlp_insights.conversation_sentiment %}
+                        {{ result.nlp_insights.conversation_sentiment }} <span class="metric-small">({{ "%.2f"|format(result.nlp_insights.sentiment_score) }})</span>
+                        {% else %}
+                        N/A
+                        {% endif %}
+                    </span>
+                </div>
+                
+                <div class="metric-box">
+                    <span class="metric-label">Emotion</span>
+                    <span class="metric-val">
+                        {% if result.nlp_insights and result.nlp_insights.emotion %}
+                        {{ result.nlp_insights.emotion.label if result.nlp_insights.emotion is mapping else
+                        result.nlp_insights.emotion['label'] }}
+                        {% else %}
+                        N/A
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+
+            <div class="llm-card">
+                <h4>Suggested Automated Reply / Resolution</h4>
+                <p>{{ result.predictions.resolution }}</p>
+            </div>
+
+            <div class="llm-card">
+                <h4>Abstractive Summary</h4>
+                <p>{{ result.nlp_insights.summary }}</p>
+            </div>
+            
+        </section>
+        {% endif %}
+
+    </main>
+
+</body>
+
+</html>

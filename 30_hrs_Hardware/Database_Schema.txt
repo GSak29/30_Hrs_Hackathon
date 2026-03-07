@@ -1,0 +1,132 @@
+=========================================================
+      SMART IRRIGATION SYSTEM - DATABASE SCHEMA
+=========================================================
+Directory Context: 
+- Frontend/Backend: d:\30_hrs_hardwar\Crop_care
+- Simulators: d:\30_hrs_hardwar\hardware_simulators
+
+This document strictly defines the structure and exact field 
+names used across the entire application ecosystem.
+
+---------------------------------------------------------
+1. FIRESTORE (Historical Data & Aggregation)
+---------------------------------------------------------
+
+COLLECTION: `notifications`
+Written by: `9_notifications.py` (CLI Simulator)
+Read by: Frontend Settings Page
+Fields:
+  - title (String)
+  - message (String)
+  - isRead (Boolean)
+  - timestamp (Number/Unix)
+
+COLLECTION: `users` -> {uid} -> `notifications`
+Written by: Node.js Backend (System Alerts)
+Fields:
+  - message (String)
+  - date (String)
+  - time (String)
+  - isRead (Boolean)
+  - timestamp (Number/Unix)
+  - metadata (Map/Object - e.g., moisture, temp)
+
+COLLECTION: `analytics_daily`
+Written by: Node.js Backend (11:59 PM Cron)
+Read by: Frontend Analytics (Day/Week/Month Tabs)
+Fields:
+  - date (String: YYYY-MM-DD)
+  - waterUsed (Number: Liters)
+  - powerConsumed (Number: kWh)
+  - timestamp (Server Timestamp)
+
+COLLECTION: `analytics_monthly`
+Written by: Node.js Backend (11:59 PM Cron - Rollup)
+Read by: Frontend Analytics (Year Tab)
+Fields:
+  - month (String: YYYY-MM)
+  - waterUsed (Number: Liters)
+  - powerConsumed (Number: kWh)
+  - lastUpdated (Server Timestamp)
+
+COLLECTION: `analytics_yearly`
+Written by: Node.js Backend (11:59 PM Cron - Rollup)
+Fields:
+  - year (String: YYYY)
+  - waterUsed (Number: Liters)
+  - powerConsumed (Number: kWh)
+  - lastUpdated (Server Timestamp)
+
+COLLECTION: `analytics` (Legacy/Manual simulator)
+Written by: `7_analytics_collection.py`
+Fields:
+  - date (String)
+  - waterUsed (Number)
+  - powerConsumed (Number)
+  - waterCost (Number)
+  - powerCost (Number)
+
+COLLECTION: `motor_status`
+Written by: `8_motor_control_collection.py`
+Fields:
+  - status (String: ON/OFF)
+  - timestamp (Number)
+
+
+---------------------------------------------------------
+2. REALTIME DATABASE (Live Telemetry & Control)
+---------------------------------------------------------
+
+NODE: `liveData/zone1/sensors`
+Written by: `1_soil_status.py` & `2_ambient_status.py` & Node.js
+Read by: Frontend Dashboard & Analytics Day Chart
+Fields:
+  - moisture (Number)
+  - temperature (Number) [Soil]
+  - airTemperature (Number)
+  - humidity (Number)
+  - lightIntensity (Number)
+
+NODE: `liveData/zone1/motor/status`
+Written by: `4_motor_status.py`
+Read by: Frontend Dashboard
+Value: (String: 'ON' or 'OFF')
+
+NODE: `liveData/zone1/waterFlow/level`
+Written by: `6_water_flow.py`
+Read by: Frontend Dashboard
+Value: (String: 'Low', 'Medium', 'High')
+
+NODE: `liveData/zone1/waterFlow/totalUsage`
+Written by: `6_water_flow.py` & `10_resource_usage.py`
+Read by: Frontend Analytics (Day Tab) & Dashboard
+Value: (Number: Liters)
+
+NODE: `liveData/zone1/power/consumed`
+Written by: `10_resource_usage.py`
+Read by: Frontend Analytics (Day Tab)
+Value: (Number: kWh)
+
+NODE: `control`
+Written by: Frontend Dashboard Toggles & `5_motor_mode.py`
+Read by: Node.js Backend
+Fields:
+  - motorMode (String: 'Auto' or 'Manual')
+  - manualFlowLevel (String: 'Low', 'Medium', 'High')
+
+NODE: `liveData/zone1/weather`
+Written by: Node.js Backend (OpenWeatherMap Sync)
+Read by: Frontend Dashboard
+Fields:
+  - temp (Number)
+  - humidity (Number)
+  - windSpeed (Number)
+  - rainProb (Number)
+  - description (String)
+
+NODE: `config/location`
+Written by: Frontend Dashboard (Browser Geolocation)
+Read by: Node.js Backend (For localized weather polling)
+Fields:
+  - lat (Number)
+  - lon (Number)

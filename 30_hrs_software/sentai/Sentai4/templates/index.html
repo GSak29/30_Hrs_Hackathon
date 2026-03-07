@@ -1,0 +1,673 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Sentai Intelligence{% endblock %}
+
+{% block extra_css %}
+:root {
+--bg-color: #f9fafb;
+--surface-color: #ffffff;
+--border-color: #e5e7eb;
+--text-primary: #111827;
+--text-secondary: #4b5563;
+--text-tertiary: #6b7280;
+--accent-black: #000000;
+--accent-hover: #333333;
+--shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+--shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+--focus-ring: 0 0 0 2px rgba(0, 0, 0, 0.2);
+}
+
+body {
+padding: 0; /* Let base.html handle body, but index needs its centering */
+}
+
+.container {
+max-width: 900px;
+width: 100%;
+display: flex;
+flex-direction: column;
+gap: 24px;
+margin: 40px auto; /* Centers the container */
+}
+
+/* Panels */
+.panel {
+background: var(--surface-color);
+border: 1px solid var(--border-color);
+border-radius: 8px;
+padding: 32px;
+box-shadow: var(--shadow-sm);
+}
+
+/* Header in panels */
+.panel-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-bottom: 2px solid var(--accent-black);
+padding-bottom: 16px;
+margin-bottom: 8px;
+}
+
+.status-badge {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+font-size: 0.875rem;
+font-weight: 500;
+color: var(--text-secondary);
+padding: 4px 12px;
+background: #f3f4f6;
+border-radius: 9999px;
+border: 1px solid var(--border-color);
+}
+
+.status-dot {
+width: 8px;
+height: 8px;
+background-color: var(--accent-black);
+border-radius: 50%;
+}
+
+/* Typography */
+h2 {
+font-size: 1.25rem;
+font-weight: 600;
+margin-bottom: 8px;
+color: var(--text-primary);
+}
+
+p.subtitle {
+color: var(--text-secondary);
+font-size: 0.95rem;
+margin-bottom: 24px;
+}
+
+/* Form Elements */
+textarea {
+width: 100%;
+min-height: 120px;
+background: var(--surface-color);
+border: 1px solid var(--border-color);
+border-radius: 6px;
+padding: 16px;
+color: var(--text-primary);
+font-size: 0.95rem;
+font-family: inherit;
+resize: vertical;
+margin-bottom: 16px;
+transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea:focus {
+outline: none;
+border-color: var(--accent-black);
+box-shadow: var(--focus-ring);
+}
+
+button {
+background: var(--accent-black);
+color: white;
+border: none;
+padding: 12px 24px;
+border-radius: 6px;
+font-size: 0.95rem;
+font-weight: 500;
+cursor: pointer;
+transition: background-color 0.2s;
+width: 100%;
+display: flex;
+justify-content: center;
+}
+
+button:hover {
+background: var(--accent-hover);
+}
+
+/* Alerts */
+.flash {
+background: #fffbfa;
+border: 1px solid #fee2e2;
+border-left: 4px solid #ef4444;
+color: #b91c1c;
+padding: 12px 16px;
+border-radius: 6px;
+font-size: 0.9rem;
+}
+
+/* Results Grid */
+.results-header {
+border-bottom: 1px solid var(--border-color);
+padding-bottom: 16px;
+margin-bottom: 24px;
+}
+
+.metrics-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+gap: 16px;
+margin-bottom: 24px;
+}
+
+.metric-box {
+border-left: 3px solid var(--border-color);
+padding: 8px 16px;
+transition: border-color 0.2s;
+}
+
+.metric-box:hover {
+border-color: var(--accent-black);
+}
+
+.metric-label {
+display: block;
+font-size: 0.75rem;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+color: var(--text-tertiary);
+font-weight: 600;
+margin-bottom: 4px;
+}
+
+.metric-val {
+font-size: 1.125rem;
+font-weight: 600;
+color: var(--text-primary);
+}
+
+.metric-small {
+font-size: 0.9rem;
+color: var(--text-secondary);
+font-weight: 500;
+}
+
+.tag-list {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+margin-top: 6px;
+}
+
+.tag {
+background: #f3f4f6;
+border: 1px solid var(--border-color);
+border-radius: 4px;
+padding: 2px 8px;
+font-size: 0.8rem;
+color: var(--text-secondary);
+font-weight: 500;
+}
+
+/* LLM Summary Card */
+.llm-card {
+background: #fafafa;
+border: 1px solid var(--border-color);
+border-radius: 6px;
+padding: 24px;
+margin-bottom: 16px;
+}
+
+.llm-card h4 {
+font-size: 0.875rem;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+color: var(--text-secondary);
+margin-bottom: 8px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.llm-card p {
+color: var(--text-primary);
+font-size: 0.95rem;
+line-height: 1.6;
+}
+
+/* Resolution Form */
+.resolution-action {
+display: flex;
+gap: 12px;
+margin-top: 20px;
+padding-top: 16px;
+border-top: 1px dashed var(--border-color);
+}
+
+.resolution-action input {
+flex-grow: 1;
+padding: 10px 14px;
+border: 1px solid var(--border-color);
+border-radius: 6px;
+font-size: 0.9rem;
+}
+
+.btn-small {
+width: auto;
+min-width: 140px;
+padding: 10px 20px;
+}
+
+/* Tabs */
+.tabs {
+display: flex;
+gap: 20px;
+margin-bottom: 24px;
+border-bottom: 1px solid var(--border-color);
+}
+
+.tab {
+padding: 8px 16px;
+cursor: pointer;
+font-weight: 500;
+color: var(--text-secondary);
+border-bottom: 2px solid transparent;
+transition: all 0.2s;
+}
+
+.tab.active {
+color: var(--accent-black);
+border-bottom-color: var(--accent-black);
+}
+
+.tab-content {
+display: none;
+}
+
+.tab-content.active {
+display: block;
+}
+
+/* File Upload */
+.file-upload {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+border: 2px dashed var(--border-color);
+padding: 60px 40px;
+text-align: center;
+border-radius: 8px;
+cursor: pointer;
+transition: all 0.2s;
+margin-bottom: 16px;
+background: #fafafa;
+}
+
+.file-upload:hover {
+border-color: var(--accent-black);
+background: #f3f4f6;
+}
+
+.file-upload input {
+display: none;
+}
+
+.priority-high { color: #ef4444; font-weight: 600; }
+.priority-medium { color: #f59e0b; font-weight: 600; }
+.priority-low { color: #10b981; font-weight: 600; }
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- App Header (Removed main one as base.html has it, but keeping internal status) -->
+    <header style="display: flex; justify-content: flex-end; margin-bottom: -10px;">
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            System Active
+        </div>
+    </header>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="flash">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- Input Panel -->
+    <section class="panel">
+        <div class="tabs">
+            <div class="tab {{ 'active' if not batch_results else '' }}" onclick="switchTab('single')">Single Ticket
+            </div>
+            <div class="tab {{ 'active' if batch_results else '' }}" onclick="switchTab('csv')">CSV Batch Upload</div>
+        </div>
+
+        <div id="single-tab" class="tab-content {{ 'active' if not batch_results else '' }}">
+            <h2>Ticket Analysis</h2>
+            <p class="subtitle">Enter the support ticket text to generate NLP predictions.</p>
+            <form method="POST" id="ticket-form">
+                <textarea id="issueText" name="text"
+                    placeholder="e.g. My payment failed and I have been waiting for 3 days."
+                    required>{{ text_input }}</textarea>
+
+                <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+                    <button type="button" id="micBtn"
+                        style="background-color: var(--accent-black); color: white; display: flex; align-items: center; gap: 8px;">
+                        <span id="micIcon">🎤</span> <span id="micText">Record Voice</span>
+                    </button>
+                    <button type="button" id="imgBtn"
+                        style="background-color: var(--text-secondary); color: white; display: flex; align-items: center; gap: 8px;">
+                        🖼️ Upload Image
+                    </button>
+                    <input type="file" id="imgUpload" accept="image/png, image/jpeg, image/jpg" style="display: none;">
+                </div>
+                <button type="submit">Process Ticket</button>
+            </form>
+        </div>
+
+        <div id="csv-tab" class="tab-content {{ 'active' if batch_results else '' }}">
+            <div style="text-align: center;">
+                <h2>Batch Processing</h2>
+                <p class="subtitle">Upload a CSV file with an 'issue_description' or 'text' column.</p>
+            </div>
+            <form action="/upload_csv" method="POST" enctype="multipart/form-data">
+                <label class="file-upload" id="file-label">
+                    <input type="file" name="file" id="file-input" accept=".csv" required onchange="updateFileName()">
+                    <div style="font-size: 3rem; margin-bottom: 16px;">📁</div>
+                    <span id="file-name"
+                        style="font-weight: 600; color: var(--text-primary); font-size: 1.1rem; margin-bottom: 8px;">Upload
+                        CSV File</span>
+                    <span style="color: var(--text-tertiary); font-size: 0.9rem;">Click to browse or drag and
+                        drop</span>
+                </label>
+                <button type="submit" style="margin-top: 20px;">Process File</button>
+                <p class="metric-small" style="text-align: center; margin-top: 12px;">Processes the top rows for this
+                    demo.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Results Panel -->
+    {% if result %}
+    <section class="panel">
+        <div class="results-header">
+            <h2>Analysis Results</h2>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-box">
+                <span class="metric-label">Category</span>
+                <span class="metric-val">{{ result.predictions.category }}</span>
+            </div>
+            <div class="metric-box">
+                <span class="metric-label">Priority</span>
+                <span class="metric-val">{{ result.predictions.priority }}</span>
+            </div>
+            <div class="metric-box">
+                <span class="metric-label">Escalation Threat</span>
+                <span class="metric-val">{{ result.predictions.escalation }} <span class="metric-small">({{
+                        result.predictions.escalation_risk }}%)</span></span>
+            </div>
+            <div class="metric-box">
+                <span class="metric-label">Urgency Score</span>
+                <span class="metric-val">{{ result.predictions.urgency_score }}</span>
+            </div>
+            <div class="metric-box">
+                <span class="metric-label">Risk Score</span>
+                <span class="metric-val">{{ result.predictions.risk_score }} / 100</span>
+            </div>
+            {% if result.smart_scoring %}
+            <div class="metric-box" style="background-color: #f0fdf4; border-color: #16a34a;">
+                <span class="metric-label" style="color: #166534;">Smart Priority Score</span>
+                <span class="metric-val">{{ result.smart_scoring.score }} / 100</span>
+                <span class="metric-small">({{ result.smart_scoring.level }})</span>
+            </div>
+            {% endif %}
+            <div class="metric-box" style="grid-column: span 2;">
+                <span class="metric-label">Identified Intents</span>
+                <div class="tag-list">
+                    {% for intent in result.predictions.intents %}
+                    <span class="tag">{{ intent }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="metric-box">
+                <span class="metric-label">Sentiment</span>
+                <span class="metric-val">
+                    {% if result.nlp_insights and result.nlp_insights.conversation_sentiment %}
+                    {{ result.nlp_insights.conversation_sentiment }} <span class="metric-small">({{
+                        "%.2f"|format(result.nlp_insights.sentiment_score) }})</span>
+                    {% else %}
+                    N/A
+                    {% endif %}
+                </span>
+            </div>
+            <div class="metric-box">
+                <span class="metric-label">Emotion</span>
+                <span class="metric-val">
+                    {% if result.nlp_insights and result.nlp_insights.emotion %}
+                    {{ result.nlp_insights.emotion.label if result.nlp_insights.emotion is mapping else
+                    result.nlp_insights.emotion['label'] }}
+                    {% else %}
+                    N/A
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+
+        <div class="llm-card">
+            <h4>Suggested Automated Reply / Resolution</h4>
+            <p>{{ result.predictions.resolution }}</p>
+            <form action="/send_resolution" method="POST" class="resolution-action">
+                <input type="email" name="recipient" placeholder="Recipient's Email" required>
+                <input type="hidden" name="resolution" value="{{ result.predictions.resolution }}">
+                <input type="hidden" name="category" value="{{ result.predictions.category }}">
+                <input type="hidden" name="ticket_text" value="{{ result.ticket }}">
+                <button type="submit" class="btn-small">Send Resolution</button>
+            </form>
+        </div>
+
+        {% if result.kb_suggestions %}
+        <div class="llm-card">
+            <h4>📚 Knowledge Base Suggestions</h4>
+            <ul style="list-style-type: none; padding-left: 0;">
+                {% for item in result.kb_suggestions %}
+                <li
+                    style="margin-bottom: 12px; padding: 12px; background: #f9fafb; border: 1px solid var(--border-color); border-radius: 6px;">
+                    <strong style="color: var(--text-secondary);">Q:</strong> {{ item.question }}<br>
+                    <strong style="color: var(--text-secondary);">A:</strong> {{ item.answer }}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <div class="llm-card">
+            <h4>Abstractive Summary</h4>
+            <p>{{ result.nlp_insights.summary }}</p>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Batch Results Cards -->
+    {% if batch_results %}
+    <section>
+        <div class="results-header"
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+            <h2 style="margin-bottom: 0;">Batch Analysis Results</h2>
+            <div class="status-badge" style="background: #eef2ff; color: #4338ca; border-color: #c7d2fe;">Sorted by
+                Priority & Risk</div>
+        </div>
+
+        {% for item in batch_results %}
+        <div class="panel"
+            style="margin-bottom: 32px; border-left: 6px solid {% if item.smart_scoring and item.smart_scoring.level == 'Critical' %}#991b1b{% elif item.predictions.priority == 'High' or (item.smart_scoring and item.smart_scoring.level == 'High') %}#ef4444{% elif item.predictions.priority == 'Medium' %}#f59e0b{% else %}#10b981{% endif %};">
+            <div
+                style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 16px;">
+                <div>
+                    <span class="metric-label">Customer Details</span>
+                    <h3 style="font-size: 1.25rem; font-weight: 700;">{{ item.csv_metadata.name }}</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">{{ item.csv_metadata.email }}</p>
+                </div>
+                <div style="text-align: right;">
+                    <span class="metric-label">Ticket ID</span>
+                    <span class="status-badge">#{{ item.csv_metadata.id }}</span>
+                    <p style="font-size: 0.8rem; color: var(--text-tertiary); margin-top: 4px;">OS: {{
+                        item.csv_metadata.os }}</p>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-box"><span class="metric-label">Category</span><span class="metric-val">{{
+                        item.predictions.category }}</span></div>
+                <div class="metric-box"><span class="metric-label">Priority</span><span class="metric-val">{{
+                        item.predictions.priority }}</span></div>
+                <div class="metric-box"><span class="metric-label">Risk Score</span><span class="metric-val">{{
+                        item.predictions.risk_score }} / 100</span></div>
+                {% if item.smart_scoring %}
+                <div class="metric-box" style="background-color: #f0fdf4; border-color: #16a34a;">
+                    <span class="metric-label" style="color: #166534;">Smart Priority Score</span>
+                    <span class="metric-val">{{ item.smart_scoring.score }} / 100</span>
+                    <span class="metric-small">({{ item.smart_scoring.level }})</span>
+                </div>
+                {% endif %}
+                <div class="metric-box"><span class="metric-label">Sentiment</span><span class="metric-val">{{
+                        item.nlp_insights.conversation_sentiment if item.nlp_insights else 'N/A' }}</span></div>
+                <div class="metric-box">
+                    <span class="metric-label">Emotion</span>
+                    <span class="metric-val">
+                        {% if item.nlp_insights and item.nlp_insights.emotion %}
+                        {{ item.nlp_insights.emotion.label if item.nlp_insights.emotion is mapping else
+                        item.nlp_insights.emotion['label'] }}
+                        {% else %}
+                        N/A
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+
+            <div class="llm-card" style="margin-bottom: 0;">
+                <h4>Ticket Description</h4>
+                <p style="font-style: italic; color: var(--text-secondary); margin-bottom: 12px;">"{{ item.ticket }}"
+                </p>
+                <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 12px 0;">
+                <h4>Suggested Automated Reply</h4>
+                <p>{{ item.predictions.resolution }}</p>
+                <form action="/send_resolution" method="POST" class="resolution-action" style="margin-top: 16px;">
+                    <input type="email" name="recipient" value="{{ item.csv_metadata.email }}"
+                        placeholder="Recipient's Email" required>
+                    <input type="hidden" name="resolution" value="{{ item.predictions.resolution }}">
+                    <input type="hidden" name="category" value="{{ item.predictions.category }}">
+                    <input type="hidden" name="ticket_text" value="{{ item.ticket }}">
+                    <button type="submit" class="btn-small">Send Resolution</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function switchTab(tab) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+        if (tab === 'single') {
+            document.querySelector('.tab:nth-child(1)').classList.add('active');
+            document.getElementById('single-tab').classList.add('active');
+        } else {
+            document.querySelector('.tab:nth-child(2)').classList.add('active');
+            document.getElementById('csv-tab').classList.add('active');
+        }
+    }
+
+    function updateFileName() {
+        const input = document.getElementById('file-input');
+        const nameDisplay = document.getElementById('file-name');
+        if (input.files.length > 0) {
+            nameDisplay.textContent = input.files[0].name;
+        }
+    }
+
+    // Image to Text (OCR)
+    const imgBtn = document.getElementById('imgBtn');
+    const imgUpload = document.getElementById('imgUpload');
+    const issueText = document.getElementById('issueText');
+
+    imgBtn.addEventListener('click', () => { imgUpload.click(); });
+
+    imgUpload.addEventListener('change', async (e) => {
+        if (e.target.files.length === 0) return;
+        const formData = new FormData();
+        formData.append('image', e.target.files[0]);
+
+        const originalText = imgBtn.innerHTML;
+        imgBtn.innerHTML = '⏳ Processing...';
+        imgBtn.disabled = true;
+
+        try {
+            const response = await fetch('/image-to-text', { method: 'POST', body: formData });
+            const data = await response.json();
+            if (data.text) {
+                issueText.value = (issueText.value + (issueText.value ? ' ' : '') + data.text).trim();
+            } else {
+                alert('Error: ' + (data.error || 'Failed to extract text.'));
+            }
+        } catch (err) {
+            alert('An error occurred during image processing.');
+        } finally {
+            imgBtn.innerHTML = originalText;
+            imgBtn.disabled = false;
+            imgUpload.value = '';
+        }
+    });
+
+    // Speech to Text
+    const micBtn = document.getElementById('micBtn');
+    const micIcon = document.getElementById('micIcon');
+    const micText = document.getElementById('micText');
+
+    let mediaRecorder;
+    let audioChunks = [];
+    let isRecording = false;
+
+    micBtn.addEventListener('click', async () => {
+        if (isRecording) {
+            mediaRecorder.stop();
+            isRecording = false;
+            micIcon.innerText = '⏳';
+            micText.innerText = 'Processing...';
+            micBtn.disabled = true;
+        } else {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+                mediaRecorder.addEventListener("dataavailable", event => { audioChunks.push(event.data); });
+                mediaRecorder.addEventListener("stop", async () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                    const formData = new FormData();
+                    formData.append("audio", audioBlob, "recording.webm");
+                    try {
+                        const response = await fetch('/speech-to-text', { method: 'POST', body: formData });
+                        const data = await response.json();
+                        if (data.text) {
+                            issueText.value = (issueText.value + (issueText.value ? ' ' : '') + data.text).trim();
+                        } else {
+                            alert('Error: ' + (data.error || 'Failed to transcribe audio.'));
+                        }
+                    } catch (err) {
+                        alert('An error occurred during audio processing.');
+                    } finally {
+                        micIcon.innerText = '🎤';
+                        micText.innerText = 'Record Voice';
+                        micBtn.disabled = false;
+                        stream.getTracks().forEach(track => track.stop());
+                    }
+                });
+                mediaRecorder.start();
+                isRecording = true;
+                micIcon.innerText = '🛑';
+                micText.innerText = 'Stop Recording';
+            } catch (err) {
+                alert('Could not access microphone.');
+            }
+        }
+    });
+</script>
+{% endblock %}

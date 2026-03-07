@@ -1,0 +1,1 @@
+https://accounts.google.com/o/oauth2/auth?response_type=code&client_id=83434143116-c8thn50rnj4tgkeabe6rd2v65m24kvo1.apps.googleusercontent.com&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fgmail.readonly&state=Bt92mhujvhcGxIaA5MaFc7st8wFmKp&code_challenge=u_HZoltsUehhx-L0DcuzhROJHj035F0y2a39OiyIsAU&code_challenge_method=S256&prompt=consent&access_type=offline

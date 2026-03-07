@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "59530874793",
+    "firebase_url": "https://sentai-6a1ec-default-rtdb.firebaseio.com",
+    "project_id": "sentai-6a1ec",
+    "storage_bucket": "sentai-6a1ec.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:59530874793:android:94e4cba9509cdfbd233eb8",
+        "android_client_info": {
+          "package_name": "com.example.cropcare"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB2iRa5saHnyVjbIuXn7GFcc7PIbCY0CcI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

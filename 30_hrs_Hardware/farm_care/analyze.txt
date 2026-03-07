@@ -1,0 +1,26 @@
+Analyzing farm_care...                                          
+
+warning - Unused import: 'package:flutter/foundation.dart' - lib\firebase_options.dart:2:8 - unused_import
+   info - Parameter 'key' could be a super parameter - lib\main.dart:18:9 - use_super_parameters
+   info - 'background' is deprecated and shouldn't be used. Use surface instead. This feature was deprecated after v3.18.0-0.1.pre - lib\main.dart:29:11 - deprecated_member_use
+warning - Unused import: 'package:lucide_icons/lucide_icons.dart' - lib\screens\analytics.dart:5:8 - unused_import
+   info - Parameter 'key' could be a super parameter - lib\screens\analytics.dart:10:9 - use_super_parameters
+  error - The named parameter 'tooltipBgColor' isn't defined - lib\screens\analytics.dart:221:13 - undefined_named_parameter
+   info - Parameter 'key' could be a super parameter - lib\screens\dashboard.dart:9:9 - use_super_parameters
+   info - 'desiredAccuracy' is deprecated and shouldn't be used. use settings parameter with AndroidSettings, AppleSettings, WebSettings, or LocationSettings - lib\screens\dashboard.dart:68:11 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\dashboard.dart:364:50 - deprecated_member_use
+warning - Unused import: 'package:firebase_auth/firebase_auth.dart' - lib\screens\layout.dart:2:8 - unused_import
+   info - Parameter 'key' could be a super parameter - lib\screens\layout.dart:11:9 - use_super_parameters
+warning - Unused import: 'layout.dart' - lib\screens\login.dart:8:8 - unused_import
+   info - Parameter 'key' could be a super parameter - lib\screens\login.dart:11:9 - use_super_parameters
+   info - Parameter 'key' could be a super parameter - lib\screens\motor_control.dart:8:9 - use_super_parameters
+warning - Unused import: 'login.dart' - lib\screens\settings.dart:7:8 - unused_import
+   info - Parameter 'key' could be a super parameter - lib\screens\settings.dart:10:9 - use_super_parameters
+   info - The private field _selectedIds could be 'final' - lib\screens\settings.dart:22:15 - prefer_final_fields
+   info - Unnecessary use of 'toList' in a spread - lib\screens\settings.dart:213:63 - unnecessary_to_list_in_spreads
+   info - Parameter 'key' could be a super parameter - lib\widgets\custom_button.dart:12:9 - use_super_parameters
+   info - Parameter 'key' could be a super parameter - lib\widgets\glass_input.dart:11:9 - use_super_parameters
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\glass_input.dart:36:33 - deprecated_member_use
+   info - Parameter 'key' could be a super parameter - lib\widgets\glass_panel.dart:15:9 - use_super_parameters
+  error - The name 'MyApp' isn't a class - test\widget_test.dart:16:35 - creation_with_non_type
+
